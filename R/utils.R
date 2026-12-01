@@ -86,11 +86,26 @@ auc_pr <- function(p, y) {            # average precision
   sum(prec[y == 1]) / sum(y == 1)
 }
 metrics_row <- function(p, y) {
-  list(n = length(y), base_rate = mean(y), brier = brier(p, y), logloss = logloss(p, y),
+  list(n = length(y), base_rate = mean(y), mean_pred = mean(p), brier = brier(p, y), logloss = logloss(p, y),
        auc = auc_roc(p, y), pr_auc = auc_pr(p, y))
 }
 
-# ---- model helpers shared by 04_models.R and 05_demo.R -----------------
+# ---- model helpers shared by 04_models.R, 05_demo.R and app.R ------------
+suppressPackageStartupMessages(library(splines))
+
+# calendar + factor columns used by every model (date/hour are known at prediction time)
+prep_features <- function(dat, airports) {
+  dat <- copy(as.data.table(dat))
+  dat[, airport := factor(as.character(airport), levels = airports)]
+  dd <- as.IDate(dat$pred_date)
+  dat[, `:=`(dow_n = wday(dd), month_n = month(dd))]                 # wday: 1 = Sunday
+  dat[, `:=`(hour_f  = factor(pred_hour, levels = 0:23),
+             dow_f   = factor(dow_n,     levels = 1:7),
+             month_f = factor(month_n,   levels = 1:12))]
+  if ("vis_km" %in% names(dat)) dat[, vis_km := pmin(vis_km, 16)]    # ASOS reports cap near 16 km
+  dat
+}
+
 # design matrix for xgboost: numeric features + one-hot airport
 design_matrix <- function(dat, x, airports) {
   m  <- as.matrix(dat[, x, with = FALSE])
@@ -99,8 +114,17 @@ design_matrix <- function(dat, x, airports) {
   colnames(ap) <- paste0("ap_", airports)
   cbind(m, ap)
 }
+
+# `dat` must already have gone through prep_features()
 predict_model <- function(model, name, dat, feats, airports) {
-  dat <- copy(dat); dat[, airport := factor(as.character(airport), levels = airports)]
-  if (grepl("logit", name)) as.numeric(predict(model, newdata = dat, type = "response"))
+  if (inherits(model, "glm")) as.numeric(predict(model, newdata = dat, type = "response"))
   else as.numeric(predict(model, xgboost::xgb.DMatrix(design_matrix(dat, feats[[name]], airports))))
+}
+
+# drop the training data stored inside a glm so models.rds stays small (prediction still works)
+slim_glm <- function(m) {
+  for (k in c("data", "model", "y", "residuals", "fitted.values", "effects", "weights",
+              "prior.weights", "linear.predictors")) m[[k]] <- NULL
+  m$qr$qr <- NULL
+  m
 }

@@ -1,8 +1,8 @@
 
-==== baseline_logit ====
+==== linear_logit ====
 
 Call:
-glm(formula = fm(base_x), family = binomial(), data = tr)
+glm(formula = formulas[[nm]], family = binomial(), data = tr)
 
 Coefficients:
             Estimate Std. Error  z value Pr(>|z|)    
@@ -26,33 +26,729 @@ AIC: 198703
 Number of Fisher Scoring iterations: 7
 
 
-==== expanded_logit ====
+==== baseline_logit ====
 
 Call:
-glm(formula = fm(full_x), family = binomial(), data = tr)
+glm(formula = formulas[[nm]], family = binomial(), data = tr)
 
 Coefficients:
-              Estimate Std. Error  z value Pr(>|z|)    
-(Intercept) -2.3113553  0.0376811  -61.340  < 2e-16 ***
-airportDEN   0.1532390  0.0182017    8.419  < 2e-16 ***
-airportJFK  -0.2144696  0.0272557   -7.869 3.58e-15 ***
-airportORD   0.5840809  0.0168726   34.617  < 2e-16 ***
-airportSEA   0.0410121  0.0201266    2.038   0.0416 *  
-airportSFO   0.1854945  0.0202368    9.166  < 2e-16 ***
-arr_delay_h -2.6282834  0.0150500 -174.637  < 2e-16 ***
-turn_h       2.2597151  0.0124670  181.256  < 2e-16 ***
-tmp_c       -0.0071741  0.0005622  -12.761  < 2e-16 ***
-wnd_ms      -0.0260607  0.0022951  -11.355  < 2e-16 ***
-vis_km       0.0284940  0.0015316   18.604  < 2e-16 ***
-traffic_rel  0.5733680  0.0241929   23.700  < 2e-16 ***
+                           Estimate Std. Error  z value Pr(>|z|)    
+(Intercept)               -2.072953   0.102877  -20.150  < 2e-16 ***
+airportDEN                 0.272202   0.019140   14.221  < 2e-16 ***
+airportJFK                -0.159724   0.028713   -5.563 2.66e-08 ***
+airportORD                 0.682387   0.017655   38.651  < 2e-16 ***
+airportSEA                 0.062852   0.021646    2.904 0.003688 ** 
+airportSFO                 0.307838   0.021762   14.146  < 2e-16 ***
+ns(arr_delay_h, df = 5)1  -2.142848   0.026664  -80.365  < 2e-16 ***
+ns(arr_delay_h, df = 5)2  -3.994961   0.030933 -129.148  < 2e-16 ***
+ns(arr_delay_h, df = 5)3 -16.829134   0.208835  -80.586  < 2e-16 ***
+ns(arr_delay_h, df = 5)4   1.143651   0.672663    1.700 0.089096 .  
+ns(arr_delay_h, df = 5)5  21.260771   1.430555   14.862  < 2e-16 ***
+ns(turn_h, df = 4)1        2.955570   0.039800   74.261  < 2e-16 ***
+ns(turn_h, df = 4)2        7.168744   0.050719  141.341  < 2e-16 ***
+ns(turn_h, df = 4)3        8.251630   0.096351   85.641  < 2e-16 ***
+ns(turn_h, df = 4)4        6.724328   0.066975  100.400  < 2e-16 ***
+hour_f1                    0.482377   0.136202    3.542 0.000398 ***
+hour_f2                    1.961590   0.180770   10.851  < 2e-16 ***
+hour_f3                    2.923344   0.312761    9.347  < 2e-16 ***
+hour_f4                    1.226061   0.246772    4.968 6.75e-07 ***
+hour_f5                    0.260928   0.124758    2.091 0.036485 *  
+hour_f6                    0.920876   0.108771    8.466  < 2e-16 ***
+hour_f7                    1.420997   0.095670   14.853  < 2e-16 ***
+hour_f8                    1.389391   0.093836   14.807  < 2e-16 ***
+hour_f9                    1.243719   0.091507   13.592  < 2e-16 ***
+hour_f10                   1.021164   0.091366   11.177  < 2e-16 ***
+hour_f11                   0.855012   0.091762    9.318  < 2e-16 ***
+hour_f12                   0.842141   0.091924    9.161  < 2e-16 ***
+hour_f13                   0.901199   0.091475    9.852  < 2e-16 ***
+hour_f14                   0.751227   0.091638    8.198 2.45e-16 ***
+hour_f15                   0.825315   0.091189    9.051  < 2e-16 ***
+hour_f16                   0.721170   0.091344    7.895 2.90e-15 ***
+hour_f17                   0.784274   0.091225    8.597  < 2e-16 ***
+hour_f18                   0.709851   0.091062    7.795 6.43e-15 ***
+hour_f19                   0.883100   0.090840    9.721  < 2e-16 ***
+hour_f20                   0.903357   0.090773    9.952  < 2e-16 ***
+hour_f21                   0.679985   0.091596    7.424 1.14e-13 ***
+hour_f22                   0.771984   0.094157    8.199 2.43e-16 ***
+hour_f23                   0.152776   0.105183    1.452 0.146368    
+dow_f2                     0.078829   0.021874    3.604 0.000314 ***
+dow_f3                     0.198223   0.022349    8.870  < 2e-16 ***
+dow_f4                     0.152496   0.022406    6.806 1.00e-11 ***
+dow_f5                     0.007552   0.021990    0.343 0.731296    
+dow_f6                     0.013197   0.021956    0.601 0.547794    
+dow_f7                     0.020198   0.023994    0.842 0.399910    
+month_f2                  -0.131333   0.029805   -4.406 1.05e-05 ***
+month_f3                   0.047890   0.031181    1.536 0.124575    
+month_f4                   0.042310   0.031337    1.350 0.176972    
+month_f5                  -0.086845   0.029872   -2.907 0.003646 ** 
+month_f6                  -0.272687   0.028147   -9.688  < 2e-16 ***
+month_f7                  -0.239903   0.029033   -8.263  < 2e-16 ***
+month_f8                  -0.055722   0.028770   -1.937 0.052772 .  
+month_f9                   0.098203   0.030989    3.169 0.001530 ** 
+month_f10                  0.046628   0.030054    1.551 0.120786    
+month_f11                  0.115824   0.032119    3.606 0.000311 ***
+month_f12                 -0.130987   0.029746   -4.403 1.07e-05 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 (Dispersion parameter for binomial family taken to be 1)
 
     Null deviance: 292326  on 218647  degrees of freedom
-Residual deviance: 197636  on 218636  degrees of freedom
-AIC: 197660
+Residual deviance: 175554  on 218593  degrees of freedom
+AIC: 175664
 
-Number of Fisher Scoring iterations: 7
+Number of Fisher Scoring iterations: 6
+
+
+==== weather_logit ====
+
+Call:
+glm(formula = formulas[[nm]], family = binomial(), data = tr)
+
+Coefficients:
+                                                                 Estimate
+(Intercept)                                                     -3.963659
+airportDEN                                                       0.333362
+airportJFK                                                      -0.116511
+airportORD                                                       0.746367
+airportSEA                                                       0.029510
+airportSFO                                                       0.297547
+ns(arr_delay_h, df = 5)1                                        -2.134981
+ns(arr_delay_h, df = 5)2                                        -3.997901
+ns(arr_delay_h, df = 5)3                                       -16.726453
+ns(arr_delay_h, df = 5)4                                         1.142585
+ns(arr_delay_h, df = 5)5                                        21.159072
+ns(turn_h, df = 4)1                                              2.973414
+ns(turn_h, df = 4)2                                              7.171619
+ns(turn_h, df = 4)3                                              8.264648
+ns(turn_h, df = 4)4                                              6.723098
+hour_f1                                                          0.496903
+hour_f2                                                          1.971432
+hour_f3                                                          2.920656
+hour_f4                                                          1.243035
+hour_f5                                                          0.265987
+hour_f6                                                          0.965012
+hour_f7                                                          1.500526
+hour_f8                                                          1.442174
+hour_f9                                                          1.302451
+hour_f10                                                         1.059252
+hour_f11                                                         0.870366
+hour_f12                                                         0.841485
+hour_f13                                                         0.896023
+hour_f14                                                         0.743056
+hour_f15                                                         0.823394
+hour_f16                                                         0.714898
+hour_f17                                                         0.780361
+hour_f18                                                         0.706630
+hour_f19                                                         0.878901
+hour_f20                                                         0.895887
+hour_f21                                                         0.676660
+hour_f22                                                         0.762920
+hour_f23                                                         0.147056
+dow_f2                                                           0.069410
+dow_f3                                                           0.199694
+dow_f4                                                           0.163553
+dow_f5                                                          -0.000330
+dow_f6                                                          -0.008771
+dow_f7                                                           0.031867
+month_f2                                                        -0.104201
+month_f3                                                        -0.068749
+month_f4                                                        -0.092078
+month_f5                                                        -0.257747
+month_f6                                                        -0.439876
+month_f7                                                        -0.418462
+month_f8                                                        -0.221002
+month_f9                                                        -0.059021
+month_f10                                                       -0.044480
+month_f11                                                        0.047067
+month_f12                                                       -0.229675
+ns(tmp_c, df = 3)1                                               0.820749
+ns(tmp_c, df = 3)2                                               3.376582
+ns(tmp_c, df = 3)3                                               0.669132
+ns(wnd_ms, df = 3)1                                             -0.037270
+ns(wnd_ms, df = 3)2                                             -0.475518
+ns(wnd_ms, df = 3)3                                             -0.755589
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1   0.037149
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2   0.199075
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3   0.197812
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4   0.564132
+                                                               Std. Error
+(Intercept)                                                      0.154414
+airportDEN                                                       0.021818
+airportJFK                                                       0.030158
+airportORD                                                       0.020392
+airportSEA                                                       0.024247
+airportSFO                                                       0.023737
+ns(arr_delay_h, df = 5)1                                         0.026747
+ns(arr_delay_h, df = 5)2                                         0.031042
+ns(arr_delay_h, df = 5)3                                         0.208951
+ns(arr_delay_h, df = 5)4                                         0.662104
+ns(arr_delay_h, df = 5)5                                         1.408981
+ns(turn_h, df = 4)1                                              0.039944
+ns(turn_h, df = 4)2                                              0.050830
+ns(turn_h, df = 4)3                                              0.096647
+ns(turn_h, df = 4)4                                              0.067039
+hour_f1                                                          0.136251
+hour_f2                                                          0.180388
+hour_f3                                                          0.313274
+hour_f4                                                          0.247308
+hour_f5                                                          0.124868
+hour_f6                                                          0.108941
+hour_f7                                                          0.095768
+hour_f8                                                          0.093860
+hour_f9                                                          0.091543
+hour_f10                                                         0.091415
+hour_f11                                                         0.091867
+hour_f12                                                         0.092088
+hour_f13                                                         0.091719
+hour_f14                                                         0.091932
+hour_f15                                                         0.091530
+hour_f16                                                         0.091702
+hour_f17                                                         0.091504
+hour_f18                                                         0.091290
+hour_f19                                                         0.090980
+hour_f20                                                         0.090846
+hour_f21                                                         0.091614
+hour_f22                                                         0.094156
+hour_f23                                                         0.105239
+dow_f2                                                           0.021982
+dow_f3                                                           0.022472
+dow_f4                                                           0.022539
+dow_f5                                                           0.022089
+dow_f6                                                           0.022081
+dow_f7                                                           0.024125
+month_f2                                                         0.030122
+month_f3                                                         0.031790
+month_f4                                                         0.033959
+month_f5                                                         0.034109
+month_f6                                                         0.035970
+month_f7                                                         0.039399
+month_f8                                                         0.038737
+month_f9                                                         0.039095
+month_f10                                                        0.032479
+month_f11                                                        0.032652
+month_f12                                                        0.030335
+ns(tmp_c, df = 3)1                                               0.056018
+ns(tmp_c, df = 3)2                                               0.198246
+ns(tmp_c, df = 3)3                                               0.066372
+ns(wnd_ms, df = 3)1                                              0.037829
+ns(wnd_ms, df = 3)2                                              0.079855
+ns(wnd_ms, df = 3)3                                              0.112949
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1   0.076494
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2   0.056251
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3   0.170832
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4   0.034611
+                                                                z value
+(Intercept)                                                     -25.669
+airportDEN                                                       15.280
+airportJFK                                                       -3.863
+airportORD                                                       36.601
+airportSEA                                                        1.217
+airportSFO                                                       12.535
+ns(arr_delay_h, df = 5)1                                        -79.822
+ns(arr_delay_h, df = 5)2                                       -128.789
+ns(arr_delay_h, df = 5)3                                        -80.050
+ns(arr_delay_h, df = 5)4                                          1.726
+ns(arr_delay_h, df = 5)5                                         15.017
+ns(turn_h, df = 4)1                                              74.440
+ns(turn_h, df = 4)2                                             141.090
+ns(turn_h, df = 4)3                                              85.514
+ns(turn_h, df = 4)4                                             100.287
+hour_f1                                                           3.647
+hour_f2                                                          10.929
+hour_f3                                                           9.323
+hour_f4                                                           5.026
+hour_f5                                                           2.130
+hour_f6                                                           8.858
+hour_f7                                                          15.668
+hour_f8                                                          15.365
+hour_f9                                                          14.228
+hour_f10                                                         11.587
+hour_f11                                                          9.474
+hour_f12                                                          9.138
+hour_f13                                                          9.769
+hour_f14                                                          8.083
+hour_f15                                                          8.996
+hour_f16                                                          7.796
+hour_f17                                                          8.528
+hour_f18                                                          7.741
+hour_f19                                                          9.660
+hour_f20                                                          9.862
+hour_f21                                                          7.386
+hour_f22                                                          8.103
+hour_f23                                                          1.397
+dow_f2                                                            3.158
+dow_f3                                                            8.887
+dow_f4                                                            7.256
+dow_f5                                                           -0.015
+dow_f6                                                           -0.397
+dow_f7                                                            1.321
+month_f2                                                         -3.459
+month_f3                                                         -2.163
+month_f4                                                         -2.711
+month_f5                                                         -7.557
+month_f6                                                        -12.229
+month_f7                                                        -10.621
+month_f8                                                         -5.705
+month_f9                                                         -1.510
+month_f10                                                        -1.370
+month_f11                                                         1.441
+month_f12                                                        -7.571
+ns(tmp_c, df = 3)1                                               14.651
+ns(tmp_c, df = 3)2                                               17.032
+ns(tmp_c, df = 3)3                                               10.082
+ns(wnd_ms, df = 3)1                                              -0.985
+ns(wnd_ms, df = 3)2                                              -5.955
+ns(wnd_ms, df = 3)3                                              -6.690
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1    0.486
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2    3.539
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3    1.158
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4   16.299
+                                                               Pr(>|z|)    
+(Intercept)                                                     < 2e-16 ***
+airportDEN                                                      < 2e-16 ***
+airportJFK                                                     0.000112 ***
+airportORD                                                      < 2e-16 ***
+airportSEA                                                     0.223578    
+airportSFO                                                      < 2e-16 ***
+ns(arr_delay_h, df = 5)1                                        < 2e-16 ***
+ns(arr_delay_h, df = 5)2                                        < 2e-16 ***
+ns(arr_delay_h, df = 5)3                                        < 2e-16 ***
+ns(arr_delay_h, df = 5)4                                       0.084404 .  
+ns(arr_delay_h, df = 5)5                                        < 2e-16 ***
+ns(turn_h, df = 4)1                                             < 2e-16 ***
+ns(turn_h, df = 4)2                                             < 2e-16 ***
+ns(turn_h, df = 4)3                                             < 2e-16 ***
+ns(turn_h, df = 4)4                                             < 2e-16 ***
+hour_f1                                                        0.000265 ***
+hour_f2                                                         < 2e-16 ***
+hour_f3                                                         < 2e-16 ***
+hour_f4                                                        5.00e-07 ***
+hour_f5                                                        0.033160 *  
+hour_f6                                                         < 2e-16 ***
+hour_f7                                                         < 2e-16 ***
+hour_f8                                                         < 2e-16 ***
+hour_f9                                                         < 2e-16 ***
+hour_f10                                                        < 2e-16 ***
+hour_f11                                                        < 2e-16 ***
+hour_f12                                                        < 2e-16 ***
+hour_f13                                                        < 2e-16 ***
+hour_f14                                                       6.33e-16 ***
+hour_f15                                                        < 2e-16 ***
+hour_f16                                                       6.40e-15 ***
+hour_f17                                                        < 2e-16 ***
+hour_f18                                                       9.90e-15 ***
+hour_f19                                                        < 2e-16 ***
+hour_f20                                                        < 2e-16 ***
+hour_f21                                                       1.51e-13 ***
+hour_f22                                                       5.38e-16 ***
+hour_f23                                                       0.162305    
+dow_f2                                                         0.001591 ** 
+dow_f3                                                          < 2e-16 ***
+dow_f4                                                         3.97e-13 ***
+dow_f5                                                         0.988081    
+dow_f6                                                         0.691199    
+dow_f7                                                         0.186524    
+month_f2                                                       0.000542 ***
+month_f3                                                       0.030572 *  
+month_f4                                                       0.006699 ** 
+month_f5                                                       4.14e-14 ***
+month_f6                                                        < 2e-16 ***
+month_f7                                                        < 2e-16 ***
+month_f8                                                       1.16e-08 ***
+month_f9                                                       0.131128    
+month_f10                                                      0.170838    
+month_f11                                                      0.149453    
+month_f12                                                      3.70e-14 ***
+ns(tmp_c, df = 3)1                                              < 2e-16 ***
+ns(tmp_c, df = 3)2                                              < 2e-16 ***
+ns(tmp_c, df = 3)3                                              < 2e-16 ***
+ns(wnd_ms, df = 3)1                                            0.324512    
+ns(wnd_ms, df = 3)2                                            2.60e-09 ***
+ns(wnd_ms, df = 3)3                                            2.24e-11 ***
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1 0.627219    
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2 0.000402 ***
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3 0.246893    
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 292326  on 218647  degrees of freedom
+Residual deviance: 174534  on 218583  degrees of freedom
+AIC: 174664
+
+Number of Fisher Scoring iterations: 6
+
+
+==== traffic_logit ====
+
+Call:
+glm(formula = formulas[[nm]], family = binomial(), data = tr)
+
+Coefficients:
+                           Estimate Std. Error  z value Pr(>|z|)    
+(Intercept)               -2.219773   0.104262  -21.290  < 2e-16 ***
+airportDEN                 0.282999   0.019239   14.710  < 2e-16 ***
+airportJFK                -0.168617   0.028745   -5.866 4.46e-09 ***
+airportORD                 0.698594   0.017718   39.428  < 2e-16 ***
+airportSEA                 0.047624   0.021692    2.196 0.028126 *  
+airportSFO                 0.274723   0.021979   12.499  < 2e-16 ***
+ns(arr_delay_h, df = 5)1  -2.156853   0.026761  -80.596  < 2e-16 ***
+ns(arr_delay_h, df = 5)2  -3.991151   0.030981 -128.824  < 2e-16 ***
+ns(arr_delay_h, df = 5)3 -16.702545   0.209077  -79.887  < 2e-16 ***
+ns(arr_delay_h, df = 5)4   1.103026   0.672772    1.640 0.101104    
+ns(arr_delay_h, df = 5)5  21.056694   1.430748   14.717  < 2e-16 ***
+ns(turn_h, df = 4)1        2.956375   0.039840   74.206  < 2e-16 ***
+ns(turn_h, df = 4)2        7.159773   0.050768  141.029  < 2e-16 ***
+ns(turn_h, df = 4)3        8.242089   0.096395   85.503  < 2e-16 ***
+ns(turn_h, df = 4)4        6.714945   0.066769  100.570  < 2e-16 ***
+hour_f1                    0.646537   0.136506    4.736 2.18e-06 ***
+hour_f2                    2.136099   0.181208   11.788  < 2e-16 ***
+hour_f3                    3.073325   0.312882    9.823  < 2e-16 ***
+hour_f4                    1.236393   0.246653    5.013 5.37e-07 ***
+hour_f5                   -0.114693   0.130457   -0.879 0.379314    
+hour_f6                    0.226001   0.126105    1.792 0.073106 .  
+hour_f7                    0.618839   0.117782    5.254 1.49e-07 ***
+hour_f8                    0.585103   0.116213    5.035 4.78e-07 ***
+hour_f9                    0.452111   0.114516    3.948 7.88e-05 ***
+hour_f10                   0.248257   0.113919    2.179 0.029313 *  
+hour_f11                   0.102832   0.113599    0.905 0.365350    
+hour_f12                   0.077607   0.114316    0.679 0.497214    
+hour_f13                   0.142882   0.114080    1.252 0.210399    
+hour_f14                  -0.011906   0.114253   -0.104 0.917008    
+hour_f15                   0.070394   0.113831    0.618 0.536304    
+hour_f16                  -0.033369   0.114217   -0.292 0.770165    
+hour_f17                   0.015800   0.114012    0.139 0.889783    
+hour_f18                  -0.063215   0.113798   -0.556 0.578552    
+hour_f19                   0.101532   0.113473    0.895 0.370913    
+hour_f20                   0.169431   0.112583    1.505 0.132339    
+hour_f21                   0.062157   0.108952    0.570 0.568339    
+hour_f22                   0.247752   0.107924    2.296 0.021698 *  
+hour_f23                  -0.157668   0.110109   -1.432 0.152166    
+dow_f2                     0.071873   0.021897    3.282 0.001030 ** 
+dow_f3                     0.203067   0.022368    9.078  < 2e-16 ***
+dow_f4                     0.151533   0.022420    6.759 1.39e-11 ***
+dow_f5                     0.003804   0.022010    0.173 0.862787    
+dow_f6                     0.006960   0.021978    0.317 0.751472    
+dow_f7                     0.073364   0.024504    2.994 0.002753 ** 
+month_f2                  -0.136823   0.029828   -4.587 4.49e-06 ***
+month_f3                   0.026382   0.031252    0.844 0.398576    
+month_f4                   0.020818   0.031415    0.663 0.507544    
+month_f5                  -0.116255   0.030023   -3.872 0.000108 ***
+month_f6                  -0.319433   0.028520  -11.200  < 2e-16 ***
+month_f7                  -0.285868   0.029388   -9.727  < 2e-16 ***
+month_f8                  -0.107813   0.029227   -3.689 0.000225 ***
+month_f9                   0.066813   0.031162    2.144 0.032030 *  
+month_f10                  0.017029   0.030198    0.564 0.572820    
+month_f11                  0.085772   0.032256    2.659 0.007835 ** 
+month_f12                 -0.153988   0.029823   -5.163 2.43e-07 ***
+ns(traffic_rel, df = 3)1   0.636780   0.052932   12.030  < 2e-16 ***
+ns(traffic_rel, df = 3)2   1.855693   0.191685    9.681  < 2e-16 ***
+ns(traffic_rel, df = 3)3   0.697804   0.099070    7.044 1.87e-12 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 292326  on 218647  degrees of freedom
+Residual deviance: 175383  on 218590  degrees of freedom
+AIC: 175499
+
+Number of Fisher Scoring iterations: 6
+
+
+==== expanded_logit ====
+
+Call:
+glm(formula = formulas[[nm]], family = binomial(), data = tr)
+
+Coefficients:
+                                                                 Estimate
+(Intercept)                                                     -4.060363
+airportDEN                                                       0.342879
+airportJFK                                                      -0.124790
+airportORD                                                       0.761099
+airportSEA                                                       0.016551
+airportSFO                                                       0.266903
+ns(arr_delay_h, df = 5)1                                        -2.147161
+ns(arr_delay_h, df = 5)2                                        -3.994179
+ns(arr_delay_h, df = 5)3                                       -16.611095
+ns(arr_delay_h, df = 5)4                                         1.102798
+ns(arr_delay_h, df = 5)5                                        20.966950
+ns(turn_h, df = 4)1                                              2.974463
+ns(turn_h, df = 4)2                                              7.162665
+ns(turn_h, df = 4)3                                              8.256115
+ns(turn_h, df = 4)4                                              6.714228
+hour_f1                                                          0.657942
+hour_f2                                                          2.142669
+hour_f3                                                          3.068302
+hour_f4                                                          1.254102
+hour_f5                                                         -0.100023
+hour_f6                                                          0.299339
+hour_f7                                                          0.738389
+hour_f8                                                          0.679074
+hour_f9                                                          0.549306
+hour_f10                                                         0.323344
+hour_f11                                                         0.153666
+hour_f12                                                         0.113245
+hour_f13                                                         0.172551
+hour_f14                                                         0.015270
+hour_f15                                                         0.102493
+hour_f16                                                        -0.005945
+hour_f17                                                         0.047732
+hour_f18                                                        -0.029368
+hour_f19                                                         0.136110
+hour_f20                                                         0.194589
+hour_f21                                                         0.081848
+hour_f22                                                         0.256124
+hour_f23                                                        -0.155486
+dow_f2                                                           0.063317
+dow_f3                                                           0.203943
+dow_f4                                                           0.162609
+dow_f5                                                          -0.003288
+dow_f6                                                          -0.013987
+dow_f7                                                           0.078931
+month_f2                                                        -0.108768
+month_f3                                                        -0.085963
+month_f4                                                        -0.109352
+month_f5                                                        -0.282226
+month_f6                                                        -0.481206
+month_f7                                                        -0.459409
+month_f8                                                        -0.267781
+month_f9                                                        -0.087055
+month_f10                                                       -0.069760
+month_f11                                                        0.022352
+month_f12                                                       -0.247413
+ns(tmp_c, df = 3)1                                               0.804136
+ns(tmp_c, df = 3)2                                               3.282884
+ns(tmp_c, df = 3)3                                               0.654630
+ns(wnd_ms, df = 3)1                                             -0.037542
+ns(wnd_ms, df = 3)2                                             -0.470906
+ns(wnd_ms, df = 3)3                                             -0.745176
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1   0.031622
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2   0.193052
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3   0.184418
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4   0.559033
+ns(traffic_rel, df = 3)1                                         0.584709
+ns(traffic_rel, df = 3)2                                         1.796455
+ns(traffic_rel, df = 3)3                                         0.670520
+                                                               Std. Error
+(Intercept)                                                      0.155496
+airportDEN                                                       0.021878
+airportJFK                                                       0.030177
+airportORD                                                       0.020460
+airportSEA                                                       0.024282
+airportSFO                                                       0.023912
+ns(arr_delay_h, df = 5)1                                         0.026841
+ns(arr_delay_h, df = 5)2                                         0.031086
+ns(arr_delay_h, df = 5)3                                         0.209198
+ns(arr_delay_h, df = 5)4                                         0.662481
+ns(arr_delay_h, df = 5)5                                         1.409732
+ns(turn_h, df = 4)1                                              0.039980
+ns(turn_h, df = 4)2                                              0.050876
+ns(turn_h, df = 4)3                                              0.096685
+ns(turn_h, df = 4)4                                              0.066849
+hour_f1                                                          0.136606
+hour_f2                                                          0.180861
+hour_f3                                                          0.313368
+hour_f4                                                          0.247198
+hour_f5                                                          0.130645
+hour_f6                                                          0.126447
+hour_f7                                                          0.118104
+hour_f8                                                          0.116467
+hour_f9                                                          0.114782
+hour_f10                                                         0.114191
+hour_f11                                                         0.113905
+hour_f12                                                         0.114675
+hour_f13                                                         0.114507
+hour_f14                                                         0.114718
+hour_f15                                                         0.114341
+hour_f16                                                         0.114735
+hour_f17                                                         0.114470
+hour_f18                                                         0.114208
+hour_f19                                                         0.113812
+hour_f20                                                         0.112870
+hour_f21                                                         0.109180
+hour_f22                                                         0.108059
+hour_f23                                                         0.110218
+dow_f2                                                           0.022004
+dow_f3                                                           0.022490
+dow_f4                                                           0.022552
+dow_f5                                                           0.022107
+dow_f6                                                           0.022101
+dow_f7                                                           0.024642
+month_f2                                                         0.030141
+month_f3                                                         0.031845
+month_f4                                                         0.034011
+month_f5                                                         0.034217
+month_f6                                                         0.036243
+month_f7                                                         0.039646
+month_f8                                                         0.039080
+month_f9                                                         0.039217
+month_f10                                                        0.032596
+month_f11                                                        0.032765
+month_f12                                                        0.030390
+ns(tmp_c, df = 3)1                                               0.056102
+ns(tmp_c, df = 3)2                                               0.198642
+ns(tmp_c, df = 3)3                                               0.066450
+ns(wnd_ms, df = 3)1                                              0.037847
+ns(wnd_ms, df = 3)2                                              0.079848
+ns(wnd_ms, df = 3)3                                              0.112903
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1   0.076508
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2   0.056255
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3   0.170762
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4   0.034606
+ns(traffic_rel, df = 3)1                                         0.053142
+ns(traffic_rel, df = 3)2                                         0.192355
+ns(traffic_rel, df = 3)3                                         0.099515
+                                                                z value
+(Intercept)                                                     -26.112
+airportDEN                                                       15.672
+airportJFK                                                       -4.135
+airportORD                                                       37.200
+airportSEA                                                        0.682
+airportSFO                                                       11.162
+ns(arr_delay_h, df = 5)1                                        -79.994
+ns(arr_delay_h, df = 5)2                                       -128.488
+ns(arr_delay_h, df = 5)3                                        -79.404
+ns(arr_delay_h, df = 5)4                                          1.665
+ns(arr_delay_h, df = 5)5                                         14.873
+ns(turn_h, df = 4)1                                              74.398
+ns(turn_h, df = 4)2                                             140.787
+ns(turn_h, df = 4)3                                              85.392
+ns(turn_h, df = 4)4                                             100.439
+hour_f1                                                           4.816
+hour_f2                                                          11.847
+hour_f3                                                           9.791
+hour_f4                                                           5.073
+hour_f5                                                          -0.766
+hour_f6                                                           2.367
+hour_f7                                                           6.252
+hour_f8                                                           5.831
+hour_f9                                                           4.786
+hour_f10                                                          2.832
+hour_f11                                                          1.349
+hour_f12                                                          0.988
+hour_f13                                                          1.507
+hour_f14                                                          0.133
+hour_f15                                                          0.896
+hour_f16                                                         -0.052
+hour_f17                                                          0.417
+hour_f18                                                         -0.257
+hour_f19                                                          1.196
+hour_f20                                                          1.724
+hour_f21                                                          0.750
+hour_f22                                                          2.370
+hour_f23                                                         -1.411
+dow_f2                                                            2.878
+dow_f3                                                            9.068
+dow_f4                                                            7.210
+dow_f5                                                           -0.149
+dow_f6                                                           -0.633
+dow_f7                                                            3.203
+month_f2                                                         -3.609
+month_f3                                                         -2.699
+month_f4                                                         -3.215
+month_f5                                                         -8.248
+month_f6                                                        -13.277
+month_f7                                                        -11.588
+month_f8                                                         -6.852
+month_f9                                                         -2.220
+month_f10                                                        -2.140
+month_f11                                                         0.682
+month_f12                                                        -8.141
+ns(tmp_c, df = 3)1                                               14.334
+ns(tmp_c, df = 3)2                                               16.527
+ns(tmp_c, df = 3)3                                                9.851
+ns(wnd_ms, df = 3)1                                              -0.992
+ns(wnd_ms, df = 3)2                                              -5.898
+ns(wnd_ms, df = 3)3                                              -6.600
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1    0.413
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2    3.432
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3    1.080
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4   16.154
+ns(traffic_rel, df = 3)1                                         11.003
+ns(traffic_rel, df = 3)2                                          9.339
+ns(traffic_rel, df = 3)3                                          6.738
+                                                               Pr(>|z|)    
+(Intercept)                                                     < 2e-16 ***
+airportDEN                                                      < 2e-16 ***
+airportJFK                                                     3.54e-05 ***
+airportORD                                                      < 2e-16 ***
+airportSEA                                                     0.495470    
+airportSFO                                                      < 2e-16 ***
+ns(arr_delay_h, df = 5)1                                        < 2e-16 ***
+ns(arr_delay_h, df = 5)2                                        < 2e-16 ***
+ns(arr_delay_h, df = 5)3                                        < 2e-16 ***
+ns(arr_delay_h, df = 5)4                                       0.095983 .  
+ns(arr_delay_h, df = 5)5                                        < 2e-16 ***
+ns(turn_h, df = 4)1                                             < 2e-16 ***
+ns(turn_h, df = 4)2                                             < 2e-16 ***
+ns(turn_h, df = 4)3                                             < 2e-16 ***
+ns(turn_h, df = 4)4                                             < 2e-16 ***
+hour_f1                                                        1.46e-06 ***
+hour_f2                                                         < 2e-16 ***
+hour_f3                                                         < 2e-16 ***
+hour_f4                                                        3.91e-07 ***
+hour_f5                                                        0.443908    
+hour_f6                                                        0.017918 *  
+hour_f7                                                        4.05e-10 ***
+hour_f8                                                        5.52e-09 ***
+hour_f9                                                        1.70e-06 ***
+hour_f10                                                       0.004632 ** 
+hour_f11                                                       0.177314    
+hour_f12                                                       0.323382    
+hour_f13                                                       0.131836    
+hour_f14                                                       0.894108    
+hour_f15                                                       0.370050    
+hour_f16                                                       0.958676    
+hour_f17                                                       0.676690    
+hour_f18                                                       0.797070    
+hour_f19                                                       0.231730    
+hour_f20                                                       0.084705 .  
+hour_f21                                                       0.453460    
+hour_f22                                                       0.017778 *  
+hour_f23                                                       0.158329    
+dow_f2                                                         0.004008 ** 
+dow_f3                                                          < 2e-16 ***
+dow_f4                                                         5.58e-13 ***
+dow_f5                                                         0.881772    
+dow_f6                                                         0.526801    
+dow_f7                                                         0.001360 ** 
+month_f2                                                       0.000308 ***
+month_f3                                                       0.006946 ** 
+month_f4                                                       0.001303 ** 
+month_f5                                                        < 2e-16 ***
+month_f6                                                        < 2e-16 ***
+month_f7                                                        < 2e-16 ***
+month_f8                                                       7.28e-12 ***
+month_f9                                                       0.026433 *  
+month_f10                                                      0.032345 *  
+month_f11                                                      0.495124    
+month_f12                                                      3.91e-16 ***
+ns(tmp_c, df = 3)1                                              < 2e-16 ***
+ns(tmp_c, df = 3)2                                              < 2e-16 ***
+ns(tmp_c, df = 3)3                                              < 2e-16 ***
+ns(wnd_ms, df = 3)1                                            0.321224    
+ns(wnd_ms, df = 3)2                                            3.69e-09 ***
+ns(wnd_ms, df = 3)3                                            4.11e-11 ***
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))1 0.679372    
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))2 0.000600 ***
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))3 0.280157    
+ns(vis_km, knots = c(1.6, 4.8, 8), Boundary.knots = c(0, 16))4  < 2e-16 ***
+ns(traffic_rel, df = 3)1                                        < 2e-16 ***
+ns(traffic_rel, df = 3)2                                        < 2e-16 ***
+ns(traffic_rel, df = 3)3                                       1.61e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 292326  on 218647  degrees of freedom
+Residual deviance: 174390  on 218580  degrees of freedom
+AIC: 174526
+
+Number of Fisher Scoring iterations: 6
 

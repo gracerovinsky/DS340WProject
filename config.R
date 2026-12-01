@@ -31,6 +31,9 @@ MIN_TURN        <- 30   # keep connections with SCHEDULED turnaround in [MIN_TUR
 MAX_TURN        <- 360  #   (scheduled-only filter: no outcome information used)
 WX_MAX_AGE_MIN  <- 90   # reject weather observations older than this at prediction time
 TRAFFIC_WIN_MIN <- 60   # count scheduled movements in the next 60 min
+WX_LAG_MIN      <- 10   # sensitivity: use only weather at least this old (report publication delay)
+ROT_MIN_DAYS    <- 8    # sensitivity: "stable rotation" = inbound flight operated >= 8 days that month ...
+ROT_MIN_SHARE   <- 0.5  #   ... and was followed by the same outbound flight number on >= 50% of them
 
 # --- modelling ----------------------------------------------------
 TRAIN_YEARS <- 2019         # fit on pre-COVID year ...
