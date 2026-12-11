@@ -24,9 +24,10 @@ SFO (fog/low ceilings), JFK (congestion), SEA (low cloud). Edit `AIRPORTS` in `c
 All settings (years, airports, thresholds, split) live in `config.R`.
 
 ## Data (not in git) under `$DS340_DATA_DIR` (default `~/ds340_data`)
-- `flights/Combined_Flights_2019.csv` ... `2022.csv` (Kaggle: robikscube/flight-delay-dataset-20182022; monthly `Flights_2019_1.csv` also works)
+- `flights/Combined_Flights_2019.csv` ... `2022.csv` (Kaggle: https://www.kaggle.com/datasets/robikscube/flight-delay-dataset-20182022; monthly `Flights_2019_1.csv` also works)
 - `weather/<station>_<year>.csv` (step 0 creates these). `airports.dat` auto-downloads from OpenFlights on first run
   (do the first run on a machine with internet, not a Delta compute node).
+- https://openflights.org/data
 
 ## Run
 ```bash
